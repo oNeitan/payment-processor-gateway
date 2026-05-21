@@ -15,13 +15,13 @@ import jakarta.ws.rs.ServerErrorException;
 @ApplicationScoped
 public class CircuitBreaker {
 
-    private static CircuitState circuitState = CircuitState.CLOSED;
-    private static int failureCount = 0;
-    private static int successCount = 0;
-    private static final int FAILURE_THRESHOLD = 3;
-    private static final int SUCCESS_THRESHOLD = 3;
-    private static final long TIMEOUT = 15;
-    private static LocalDateTime lastFailureTime;
+    private CircuitState circuitState = CircuitState.CLOSED;
+    private int failureCount = 0;
+    private int successCount = 0;
+    private final int FAILURE_THRESHOLD = 3;
+    private final int SUCCESS_THRESHOLD = 3;
+    private final long TIMEOUT = 15;
+    private LocalDateTime lastFailureTime;
 
     public <T> T execute(Supplier<T> action, Supplier<T> fallback) {
         if (circuitState == CircuitState.OPEN) {
