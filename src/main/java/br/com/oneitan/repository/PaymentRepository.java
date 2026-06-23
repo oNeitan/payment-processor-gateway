@@ -11,7 +11,7 @@ import jakarta.inject.Inject;
 public class PaymentRepository {
     
     private SortedSetCommands<String, PaymentDto> zset;
-    private static final String PAYMENTS_KEY = "payments:";
+    private static final String PAYMENTS_KEY = "payments:idempotency";
     
     @Inject
     public PaymentRepository(RedisDataSource redisDataSource) {

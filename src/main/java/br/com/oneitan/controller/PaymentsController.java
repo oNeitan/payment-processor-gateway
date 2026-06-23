@@ -2,7 +2,10 @@ package br.com.oneitan.controller;
 
 import java.time.Instant;
 import br.com.oneitan.model.dto.PaymentRequestDto;
+import br.com.oneitan.model.enums.IdempotencyResultStatus;
+import br.com.oneitan.service.IdempotencyService;
 import br.com.oneitan.service.PaymentService;
+import io.smallrye.common.annotation.RunOnVirtualThread;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
@@ -22,21 +25,34 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor(onConstructor_ = {@Inject})
 public class PaymentsController {
 
-    private final PaymentService service;
+    private final IdempotencyService idempotencyService;
+    private final PaymentService paymentService;
 
     @POST
     @Path("/payments")
-    public Response processPayment(PaymentRequestDto request) {
+    @RunOnVirtualThread
+    public Response addPaymentToQueue(PaymentRequestDto request) {
         validateRequest(request);
 
-        service.processPayment(request); 
-        return Response.ok().build();
+        var idempotencyResult = idempotencyService.tryRegisterRequestId(request.correlationId());
+
+        if (idempotencyResult == IdempotencyResultStatus.DUPLICATED) {
+            return Response.status(Response.Status.CONFLICT).build();
+        }
+
+        if (idempotencyResult == IdempotencyResultStatus.SUCCESS) {
+            return Response.ok().build();
+        }
+        
+        paymentService.addPaymentToQueue(request);
+        return Response.status(Response.Status.ACCEPTED).build();
     }
 
     @GET
     @Path("/payments-summary")
+    @RunOnVirtualThread
     public Response getPaymentsSummary(@QueryParam("from") Instant startDate, @QueryParam("to") Instant endDate) {
-        var response = service.getPaymentsSummary(startDate, endDate);
+        var response = paymentService.getPaymentsSummary(startDate, endDate);
         return Response.ok(response).build();
     }
 

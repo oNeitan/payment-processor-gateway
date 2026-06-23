@@ -1,66 +1,46 @@
 # payment-processor-gateway
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+## about-the-project
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## first-api-version
 
-## Running the application in dev mode
+i decided to take this challenge to learn more about programming by myself and about the limitations of an application based on how it is designed.
 
-You can run your application in dev mode that enables live coding using:
+on this first version of the api. i planned to create only the basics so that the application could compile,execute and finish the flow.
+so, on short words, it has no asyncronous. it is just a simple redirect for the /payments endpoint and a get for summary and double check of the test script.
 
-```shell script
-./mvnw quarkus:dev
-```
+the difference is that, even that already exists, as a learning pourpose i created my own circuit breaker, with a lot of flaws (not intencionally)
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
 
-## Packaging and running the application
+### the-testing
+it had failed a lot on the load testing with k6.
 
-The application can be packaged using:
+on the standard settings, with about 500 requests per second, the application torn appart.
 
-```shell script
-./mvnw package
-```
+and why? that's simple, there`s no queue manager what so ever, or even an async processing, nothing like that.
+no even a plan to recover or store (queue) the requests when both servers (default and fallback) fail at the same time.
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+the application was interrupted as it was receiving much more request than what it could handle.
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+the first light i saw when i set the MAX_REQUEST enviroment variable of the script to 50 requests (only 10% of the original thoughput setting)
 
-If you want to build an _über-jar_, execute the following command:
+and yet, of the 1283 requests, 167 failed.
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+of this one, strugling with thread blocking, a problem with consistency on the summary of payments, cause a difference of 333 of payments non registered on my backend. with led it to a penalty of 35% of my profit...
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+### final-results
 
-## Creating a native executable
+if this was the profit of my company, for sure I WILL DECLARE BANKRUPTCY (the office reference)
 
-You can create a native executable using:
+my profit was only $9261.58, it is tiny compared to the winner of the challenge witch has acomplished almost 2 million of profit...
 
-```shell script
-./mvnw package -Dnative
-```
+### learnings-of-the-process
 
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
+### next-steps
 
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
+- add load balancer
+- add async processing with queues
+- improve circuit breaker
 
-You can then execute your native executable with: `./target/payment-processor-gateway-1.0.0-SNAPSHOT-runner`
 
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): Build RESTful web services and APIs using Jakarta REST (formerly JAX-RS)
-
-## Provided Code
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+### how to run

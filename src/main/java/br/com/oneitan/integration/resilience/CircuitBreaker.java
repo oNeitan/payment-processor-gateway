@@ -19,11 +19,12 @@ public class CircuitBreaker {
     private int failureCount = 0;
     private int successCount = 0;
     private final int FAILURE_THRESHOLD = 3;
-    private final int SUCCESS_THRESHOLD = 3;
-    private final long TIMEOUT = 15;
+    private final int SUCCESS_THRESHOLD = 1;
+    private final long TIMEOUT = 3;
     private LocalDateTime lastFailureTime;
 
     public <T> T execute(Supplier<T> action, Supplier<T> fallback) {
+
         if (circuitState == CircuitState.OPEN) {
             return fallback.get();
         }

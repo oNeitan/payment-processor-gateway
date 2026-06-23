@@ -1,0 +1,820 @@
+
+ Network setup_backend Creating 
+ Network setup_backend Created 
+ Container setup-redis-1 Creating 
+ Container setup-redis-1 Created 
+ Container setup-api1-1 Creating 
+ Container setup-api1-1 Created 
+Attaching to api1-1, redis-1
+ Container setup-redis-1 Starting 
+ Container setup-redis-1 Started 
+ Container setup-api1-1 Starting 
+redis-1  | Starting Redis Server
+redis-1  | 1:C 16 May 2026 22:56:17.936 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+redis-1  | 1:C 16 May 2026 22:56:17.936 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+redis-1  | 1:C 16 May 2026 22:56:17.936 * Redis version=8.6.3, bits=64, commit=00000000, modified=1, pid=1, just started
+redis-1  | 1:C 16 May 2026 22:56:17.936 * Configuration loaded
+redis-1  | 1:M 16 May 2026 22:56:17.936 * Increased maximum number of open files to 10032 (it was originally set to 1024).
+redis-1  | 1:M 16 May 2026 22:56:17.936 * monotonic clock: POSIX clock_gettime
+redis-1  | 1:M 16 May 2026 22:56:17.936 * Running mode=standalone, port=6379.
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> RedisBloom version 8.6.2 (Git=unknown)
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> Registering configuration options: [
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ bf-error-rate       :      0.01 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ bf-initial-size     :       100 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ bf-expansion-factor :         2 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ cf-bucket-size      :         2 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ cf-initial-size     :      1024 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ cf-max-iterations   :        20 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ cf-expansion-factor :         1 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> 	{ cf-max-expansions   :        32 }
+redis-1  | 1:M 16 May 2026 22:56:17.937 * <bf> ]
+redis-1  | 1:M 16 May 2026 22:56:17.937 * Module 'bf' loaded from /usr/local/lib/redis/modules//redisbloom.so
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Redis version found by RedisSearch : 8.6.3 - oss
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> RediSearch version 8.6.7 (Git=3020486)
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Low level api version 1 initialized successfully
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> gc: ON, prefix min length: 2, min word length to stem: 4, prefix max expansions: 200, query timeout (ms): 500, timeout policy: return, oom policy: return, cursor read size: 1000, cursor max idle (ms): 300000, max doctable size: 1000000, max number of search results:  1000000, default scorer: BM25STD, 
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Initialized thread pools!
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Disabled workers threadpool of size 0
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Subscribe to config changes
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Subscribe to cluster slot migration events
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Enabled role change notification
+redis-1  | 1:M 16 May 2026 22:56:17.939 * <search> Cluster configuration: AUTO partitions, type: 0, coordinator timeout: 0ms
+redis-1  | 1:M 16 May 2026 22:56:17.940 * Module 'search' loaded from /usr/local/lib/redis/modules//redisearch.so
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> RedisTimeSeries version 80602, git_sha=5d7c61c9f861b5cb83989463595c2c9f6b2bfe63
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> Redis version found by RedisTimeSeries : 8.6.3 - oss
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> Registering configuration options: [
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-compaction-policy   :              }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-num-threads         :            3 }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-retention-policy    :            0 }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-duplicate-policy    :        block }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-chunk-size-bytes    :         4096 }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-encoding            :   compressed }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-ignore-max-time-diff:            0 }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> 	{ ts-ignore-max-val-diff :     0.000000 }
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> ]
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> Detected redis oss
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> Subscribe to ASM events
+redis-1  | 1:M 16 May 2026 22:56:17.940 * <timeseries> Enabled diskless replication
+redis-1  | 1:M 16 May 2026 22:56:17.940 * Module 'timeseries' loaded from /usr/local/lib/redis/modules//redistimeseries.so
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Created new data type 'ReJSON-RL'
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> version: 80600 git sha: unknown branch: unknown
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V1 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V2 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V3 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V4 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V5 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Exported RedisJSON_V6 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Enabled diskless replication
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <ReJSON> Initialized shared string cache, thread safe: true.
+redis-1  | 1:M 16 May 2026 22:56:17.941 * Module 'ReJSON' loaded from /usr/local/lib/redis/modules//rejson.so
+redis-1  | 1:M 16 May 2026 22:56:17.941 * <search> Acquired RedisJSON_V6 API
+redis-1  | 1:M 16 May 2026 22:56:17.941 * Server initialized
+redis-1  | 1:M 16 May 2026 22:56:17.941 * Ready to accept connections tcp
+redis-1  | 1:M 16 May 2026 22:56:17.941 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+ Container setup-api1-1 Started 
+api1-1   | INFO exec -a "java" java -XX:MaxRAMPercentage=80.0 -XX:+UseParallelGC -XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20 -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -XX:+ExitOnOutOfMemoryError -Dquarkus.http.host=0.0.0.0 -Djava.util.logging.manager=org.jboss.logmanager.LogManager -cp "." -jar /deployments/quarkus-run.jar 
+api1-1   | INFO running in /deployments
+api1-1   | __  ____  __  _____   ___  __ ____  ______ 
+api1-1   |  --/ __ \/ / / / _ | / _ \/ //_/ / / / __/ 
+api1-1   |  -/ /_/ / /_/ / __ |/ , _/ ,< / /_/ /\ \   
+api1-1   | --\___\_\____/_/ |_/_/|_/_/|_|\____/___/   
+api1-1   | 2026-05-16 22:56:21,146 INFO  [io.quarkus] (main) payment-processor-gateway 0.1.0-SNAPSHOT on JVM (powered by Quarkus 3.35.1) started in 2.187s. Listening on: http://0.0.0.0:8080
+api1-1   | 2026-05-16 22:56:21,146 INFO  [io.quarkus] (main) Profile prod activated. 
+api1-1   | 2026-05-16 22:56:21,146 INFO  [io.quarkus] (main) Installed features: [cdi, redis-client, rest, rest-client, rest-client-jackson, rest-jackson, scheduler, smallrye-context-propagation, smallrye-fault-tolerance, vertx]
+api1-1   | 2026-05-16 22:56:54,407 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-1) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-1: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:54,411 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-2) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-2: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:54,564 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-3) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-3: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:54,930 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-4) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-4: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:54,960 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-5) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-5: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:56,428 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-4) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-6: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:56,428 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-5) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-7: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:56,572 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-3) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-8: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:58,940 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-1) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-9: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:58,966 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-2) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-10: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:59,438 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-7) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-11: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:59,466 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-8) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-12: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:56:59,576 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-5) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-13: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,075 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-2) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-14: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,437 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-4) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-16: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,437 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-3) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-15: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,583 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-6) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-17: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,936 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-5) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-19: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:00,936 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-8) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-18: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:01,078 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-2) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-20: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:01,444 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-3) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-21: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:01,472 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-4) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-22: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:02,080 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-8) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-23: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:03,281 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-3) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-24: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:03,288 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-4) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-25: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:03,288 ERROR [io.quarkus.vertx.http.runtime.QuarkusErrorHandler] (executor-thread-2) HTTP Request to /payments failed, error id: abef9ea4-c791-4301-87cf-99f0091d4efc-26: org.jboss.resteasy.reactive.ClientWebApplicationException: Received: 'Internal Server Error, status code 500' when invoking REST Client method: 'br.com.oneitan.integration.ProcessorFallbackClient#postPayment'
+api1-1   | 	at org.jboss.resteasy.reactive.client.impl.RestClientRequestContext.unwrapException(RestClientRequestContext.java:222)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.handleException(AbstractResteasyReactiveContext.java:334)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:175)
+api1-1   | 	at io.smallrye.context.impl.wrappers.SlowContextualRunnable.run(SlowContextualRunnable.java:19)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:38)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientSwitchToRequestContextRestHandler$1$1.handle(ClientSwitchToRequestContextRestHandler.java:35)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:270)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.dispatch(ContextInternal.java:252)
+api1-1   | 	at io.vertx.core.impl.ContextInternal.lambda$runOnContext$0(ContextInternal.java:50)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.runTask(AbstractEventExecutor.java:173)
+api1-1   | 	at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:166)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+api1-1   | 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:566)
+api1-1   | 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:998)
+api1-1   | 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+api1-1   | 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+api1-1   | 	at java.base/java.lang.Thread.run(Thread.java:1474)
+api1-1   | Caused by: jakarta.ws.rs.WebApplicationException: Internal Server Error, status code 500
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.DefaultMicroprofileRestClientExceptionMapper.toThrowable(DefaultMicroprofileRestClientExceptionMapper.java:19)
+api1-1   | 	at io.quarkus.rest.client.reactive.runtime.MicroProfileRestClientResponseFilter.filter(MicroProfileRestClientResponseFilter.java:55)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.doHandle(ClientResponseFilterRestHandler.java:76)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:31)
+api1-1   | 	at org.jboss.resteasy.reactive.client.handlers.ClientResponseFilterRestHandler.handle(ClientResponseFilterRestHandler.java:18)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.invokeHandler(AbstractResteasyReactiveContext.java:231)
+api1-1   | 	at org.jboss.resteasy.reactive.common.core.AbstractResteasyReactiveContext.run(AbstractResteasyReactiveContext.java:147)
+api1-1   | 	... 14 more
+api1-1   | 
+api1-1   | 2026-05-16 22:57:34,508 INFO  [io.quarkus] (Shutdown thread) payment-processor-gateway stopped in 0.102s
+[Kapi1-1 exited with code 143
+redis-1  | 1:signal-handler (1778972255) Received SIGTERM scheduling shutdown...
+redis-1  | 1:M 16 May 2026 22:57:35.282 * User requested shutdown...
+redis-1  | 1:M 16 May 2026 22:57:35.282 * Saving the final RDB snapshot before exiting.
+redis-1  | 1:M 16 May 2026 22:57:35.283 * BGSAVE done, 2 keys saved, 0 keys skipped, 9069 bytes written.
+redis-1  | 1:M 16 May 2026 22:57:35.286 * DB saved on disk
+redis-1  | 1:M 16 May 2026 22:57:35.286 # Redis is now ready to exit, bye bye...
+[Kredis-1 exited with code 0

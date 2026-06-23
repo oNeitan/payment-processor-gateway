@@ -6,9 +6,12 @@ import br.com.oneitan.integration.resilience.CircuitBreaker;
 import br.com.oneitan.model.dto.ProcessorHealthDto;
 import br.com.oneitan.model.enums.CircuitState;
 import io.quarkus.scheduler.Scheduled;
+import io.smallrye.common.annotation.RunOnVirtualThread;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @ApplicationScoped
 public class ProcessorHealthChecker {
 
@@ -20,7 +23,11 @@ public class ProcessorHealthChecker {
     private CircuitBreaker circuitBreaker;
     
     @Scheduled(cron = "*/5 * * * * ?")
+    @RunOnVirtualThread
     public void checkCircuitBreaker() {
+        long threadId = Thread.currentThread().threadId();
+        log.info("Health Checker Running on virtual thread - id: {}", threadId);
+
         ProcessorHealthDto healthDto = null;
         CircuitState currentState = circuitBreaker.getCircuitState();
         
